@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Log in - Robot Test Portal</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<h1>Log in</h1>
+<form id="loginform">
+  <label>Username <input type="text" id="user_login" name="log" autocomplete="username"></label>
+  <label>Password <input type="password" id="user_pass" name="pwd" autocomplete="current-password"></label>
+  <button type="submit" id="wp-submit">Log in</button>
+  <p id="error" class="err" hidden>Invalid username or password.</p>
+</form>
+<script>
+// Test-only client-side check. Credentials are deliberately throwaway.
+document.getElementById('loginform').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var u = document.getElementById('user_login').value;
+  var p = document.getElementById('user_pass').value;
+  if (u === 'test123' && p === '123123') {
+    sessionStorage.setItem('robot_test_auth', '1');
+    window.location.href = '../downloads/';
+  } else {
+    document.getElementById('error').hidden = false;
+  }
+});
+</script>
+</body></html>

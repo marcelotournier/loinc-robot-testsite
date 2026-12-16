@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Downloads - Robot Test Portal</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<h1>Downloads</h1>
+<div id="denied" hidden><p class="err">You must be logged in.</p><a href="../login/">Log in</a></div>
+<div id="content" hidden>
+  <p id="welcome">Logged in as test123.</p>
+  <label><input type="checkbox" id="terms" name="terms"> I accept the terms of use</label>
+  <p><a id="download-btn" class="btn" href="robot_test_dataset.csv" download="robot_test_dataset.csv" aria-disabled="true">Download</a></p>
+</div>
+<script>
+if (sessionStorage.getItem('robot_test_auth') === '1') {
+  document.getElementById('content').hidden = false;
+  var terms = document.getElementById('terms'), btn = document.getElementById('download-btn');
+  btn.addEventListener('click', function (e) {
+    if (!terms.checked) { e.preventDefault(); alert('Please accept the terms first.'); }
+  });
+} else {
+  document.getElementById('denied').hidden = false;
+}
+</script>
+</body></html>
